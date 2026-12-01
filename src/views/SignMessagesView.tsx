@@ -1,6 +1,6 @@
 import Title from '@core/component/Title'
 
-const SignMessages = () => {
+const SignMessagesView = () => {
   return (
     <section>
       <Title title="Firmador y verificador digital" subtitle="Firmar mensajes digitalmente" />
@@ -8,4 +8,4 @@ const SignMessages = () => {
   )
 }
 
-export default SignMessages
+export default SignMessagesView

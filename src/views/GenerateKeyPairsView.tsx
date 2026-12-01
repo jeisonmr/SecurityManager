@@ -1,6 +1,6 @@
 import Title from '@core/component/Title'
 
-const GenerateKeyPairs = () => {
+const GenerateKeyPairsView = () => {
   return (
     <section>
       <Title title="Firmador y verificador digital" subtitle="Generar pares de claves" />
@@ -8,4 +8,4 @@ const GenerateKeyPairs = () => {
   )
 }
 
-export default GenerateKeyPairs
+export default GenerateKeyPairsView

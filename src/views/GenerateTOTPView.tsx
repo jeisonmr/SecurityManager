@@ -1,6 +1,6 @@
 import Title from '@core/component/Title'
 
-const GenerateTOTP = () => {
+const GenerateTOTPView = () => {
   return (
     <section>
       <Title title="Aplicación de autenticación 2FA" subtitle="Generar códigos temporales TOTP" />
@@ -8,4 +8,4 @@ const GenerateTOTP = () => {
   )
 }
 
-export default GenerateTOTP
+export default GenerateTOTPView

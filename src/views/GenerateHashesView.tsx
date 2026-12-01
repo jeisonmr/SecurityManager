@@ -1,6 +1,6 @@
 import Title from '@core/component/Title'
 
-const GenerateHashes = () => {
+const GenerateHashesView = () => {
   return (
     <section>
       <Title title="Generador y verificador de hashes" subtitle="Generar SHA-256 y SHA-512" />
@@ -8,4 +8,4 @@ const GenerateHashes = () => {
   )
 }
 
-export default GenerateHashes
+export default GenerateHashesView

@@ -1,6 +1,6 @@
 import Title from '@core/component/Title'
 
-const EncryptionStoredPassword = () => {
+const EncryptionStoredPasswordView = () => {
   return (
     <section>
       <Title title="Gestor de contraseñas" subtitle="Cifrado de contraseñas almacenadas" />
@@ -8,4 +8,4 @@ const EncryptionStoredPassword = () => {
   )
 }
 
-export default EncryptionStoredPassword
+export default EncryptionStoredPasswordView

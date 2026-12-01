@@ -3,3 +3,11 @@
     @apply w-full;
   }
 }
+
+.ThemeButtonA {
+  @apply bg-black px-2 py-1 border-2 border-gray-95 rounded-md text-txt-title3 font-primary-900 duration-300 cursor-pointer;
+
+  &.active{
+    @apply bg-green-40 text-green border-green duration-300;
+  }
+}

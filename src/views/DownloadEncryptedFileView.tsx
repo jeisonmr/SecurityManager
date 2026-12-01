@@ -1,6 +1,6 @@
 import Title from '@core/component/Title'
 
-const DownloadEncryptedFile = () => {
+const DownloadEncryptedFileView = () => {
   return (
     <section>
       <Title title="Cifrador y descifrador de archivos" subtitle="Descargar archivo cifrado" />
@@ -8,4 +8,4 @@ const DownloadEncryptedFile = () => {
   )
 }
 
-export default DownloadEncryptedFile
+export default DownloadEncryptedFileView

@@ -1,48 +1,51 @@
 import { BrowserRouter, Route, Routes } from "react-router";
 
-import Home from '@views/home';
-import GenerationPassword from "@views/GenerationPassword";
-import EncryptionStoredPassword from "../views/EncryptionStoredPassword";
-import SelectFiles from "../views/SelectFiles";
-import EncryptPassword from "../views/EncryptPassword";
-import DownloadEncryptedFile from "../views/DownloadEncryptedFile";
-import RecoverFile from "../views/RecoverFile";
-import GenerateHashes from "../views/GenerateHashes";
-import CompareHashes from "../views/CompareHashes";
-import VerifyFileIntegrity from "../views/VerifyFileIntegrity";
-import DetectDocumentChanges from "../views/DetectDocumentChanges";
-import SignMessages from "../views/SignMessages";
-import GenerateKeyPairs from "../views/GenerateKeyPairs";
-import VerifySignatures from "../views/VerifySignatures";
-import VerifyContent from "../views/VerifyContent";
-import GenerateTOTP from "../views/GenerateTOTP";
-import RegisterAccountsQR from "../views/RegisterAccountsQR";
-import ValidateCodes from "../views/ValidateCodes";
+// import Panel from "@views/Panel";
+import GenerationPasswordView from "@views/GenerationPasswordView";
+import EncryptionStoredPasswordView from "@views/EncryptionStoredPasswordView";
+import SelectFilesView from "@views/SelectFilesView";
+import EncryptPasswordView from "@views/EncryptPasswordView";
+import DownloadEncryptedFileView from "@views/DownloadEncryptedFileView";
+import RecoverFileView from "@views/RecoverFileView";
+import GenerateHashesView from "@views/GenerateHashesView";
+import CompareHashesView from "@views/CompareHashesView";
+import VerifyFileIntegrityView from "@views/VerifyFileIntegrityView";
+import DetectDocumentChangesView from "@views/DetectDocumentChangesView";
+import SignMessagesView from "@views/SignMessagesView";
+import GenerateKeyPairsView from "@views/GenerateKeyPairsView";
+import VerifySignaturesView from "@views/VerifySignaturesView";
+import VerifyContentView from "@views/VerifyContentView";
+import GenerateTOTPView from "@views/GenerateTOTPView";
+import RegisterAccountsQRView from "@views/RegisterAccountsQRView";
+import ValidateCodesView from "@views/ValidateCodesView";
+import Panel from "@views/Panel";
+import Home from "@views/home";
 
 export const AppRouter = () => {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Home />} >
-          <Route path="/gestor-de-contrasenas/generacion-de-contrasenas-seguras" element={<GenerationPassword />} />
-          <Route path="/gestor-de-contrasenas/cifrado-de-contrasenas-seguras" element={<EncryptionStoredPassword/>} />
+        <Route path="/" element={<Home />}>
+          <Route index element={<Panel />} />
+          <Route path="gestor-de-contrasenas/generacion-de-contrasenas-seguras" element={<GenerationPasswordView />} />
+          <Route path="gestor-de-contrasenas/cifrado-de-contrasenas-seguras" element={<EncryptionStoredPasswordView/>} />
           {/* <Route path="/gestor-de-contrasenas/desbloqueo-mediante-contrasena-maestra" element={<div>gestor-de-contraseñas</div>} /> */}
           {/* <Route path="/gestor-de-contrasenas/almacenamiento-local-cifrado" element={<div>gestor-de-contraseñas</div>} /> */}
-          <Route path="/cifrador-y-descifrador-de-archivos/seleccionar-archivo" element={<SelectFiles />} />
-          <Route path="/cifrador-y-descifrador-de-archivos/cifrar-archivo" element={<EncryptPassword />} />
-          <Route path="/cifrador-y-descifrador-de-archivos/descargar-archivo-cifrado" element={<DownloadEncryptedFile />} />
-          <Route path="/cifrador-y-descifrador-de-archivos/recuperar-archivo" element={<RecoverFile />} />
-          <Route path="/generador-y-verificador-de-hashes/generar-hashes" element={<GenerateHashes />} />
-          <Route path="/generador-y-verificador-de-hashes/comparar-hashes" element={<CompareHashes />} />
-          <Route path="/generador-y-verificador-de-hashes/verificar-integridad-de-archivos" element={<VerifyFileIntegrity />} />
-          <Route path="/generador-y-verificador-de-hashes/detectar-modificaciones-en-documentos" element={<DetectDocumentChanges />} />
-          <Route path="/firmador-y-verificador-digital/firmar-mensajes" element={<SignMessages />} />
-          <Route path="/firmador-y-verificador-digital/generar-pares-de-claves" element={<GenerateKeyPairs />} />
-          <Route path="/firmador-y-verificador-digital/verificar-firmas" element={<VerifySignatures />} />
-          <Route path="/firmador-y-verificador-digital/comprobar-contenido" element={<VerifyContent />} />
-          <Route path="/aplicacion-de-autenticacion-2fa/generar-codigos-totp" element={<GenerateTOTP />} />
-          <Route path="/aplicacion-de-autenticacion-2fa/registrar-cuentas-via-qr" element={<RegisterAccountsQR />} />
-          <Route path="/aplicacion-de-autenticacion-2fa/validar-codigos" element={<ValidateCodes />} />
+          <Route path="cifrador-y-descifrador-de-archivos/seleccionar-archivo" element={<SelectFilesView />} />
+          <Route path="cifrador-y-descifrador-de-archivos/cifrar-archivo" element={<EncryptPasswordView />} />
+          <Route path="cifrador-y-descifrador-de-archivos/descargar-archivo-cifrado" element={<DownloadEncryptedFileView />} />
+          <Route path="cifrador-y-descifrador-de-archivos/recuperar-archivo" element={<RecoverFileView />} />
+          <Route path="generador-y-verificador-de-hashes/generar-hashes" element={<GenerateHashesView />} />
+          <Route path="generador-y-verificador-de-hashes/comparar-hashes" element={<CompareHashesView />} />
+          <Route path="/generador-y-verificador-de-hashes/verificar-integridad-de-archivos" element={<VerifyFileIntegrityView />} />
+          <Route path="/generador-y-verificador-de-hashes/detectar-modificaciones-en-documentos" element={<DetectDocumentChangesView />} />
+          <Route path="/firmador-y-verificador-digital/firmar-mensajes" element={<SignMessagesView />} />
+          <Route path="/firmador-y-verificador-digital/generar-pares-de-claves" element={<GenerateKeyPairsView />} />
+          <Route path="/firmador-y-verificador-digital/verificar-firmas" element={<VerifySignaturesView />} />
+          <Route path="/firmador-y-verificador-digital/comprobar-contenido" element={<VerifyContentView />} />
+          <Route path="/aplicacion-de-autenticacion-2fa/generar-codigos-totp" element={<GenerateTOTPView />} />
+          <Route path="/aplicacion-de-autenticacion-2fa/registrar-cuentas-via-qr" element={<RegisterAccountsQRView />} />
+          <Route path="/aplicacion-de-autenticacion-2fa/validar-codigos" element={<ValidateCodesView />} />
         </Route>
         <Route path="*" element={<div>404 - Página no encontrada</div>} />
       </Routes>

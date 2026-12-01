@@ -8,7 +8,7 @@ html{
 
   scroll-behavior: smooth;
 
-  @apply bg-black-70 text-white;
+  @apply bg-black-50 text-white-50;
 
 /* Font-size y Line-height personalizado para las fuentes. */
   .text-txt-title1 {

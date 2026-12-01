@@ -1,6 +1,6 @@
 import Title from '@core/component/Title'
 
-const DetectDocumentChanges = () => {
+const DetectDocumentChangesView = () => {
   return (
     <section>
       <Title title="Generador y verificador de hashes" subtitle="Detectar modificaciones en documentos" />
@@ -8,4 +8,4 @@ const DetectDocumentChanges = () => {
   )
 }
 
-export default DetectDocumentChanges
+export default DetectDocumentChangesView
