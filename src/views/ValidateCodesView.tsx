@@ -1,6 +1,6 @@
 import Title from '@core/component/Title'
 
-const ValidateCodes = () => {
+const ValidateCodesView = () => {
   return (
     <section>
       <Title title="Aplicación de autenticación 2FA" subtitle="Validar códigos de autenticación" />
@@ -8,4 +8,4 @@ const ValidateCodes = () => {
   )
 }
 
-export default ValidateCodes
+export default ValidateCodesView

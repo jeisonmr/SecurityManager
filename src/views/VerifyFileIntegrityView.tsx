@@ -1,6 +1,6 @@
 import Title from '@core/component/Title'
 
-const VerifyFileIntegrity = () => {
+const VerifyFileIntegrityView = () => {
   return (
     <section>
       <Title title="Generador y verificador de hashes" subtitle="Verificar integridad de archivos" />
@@ -8,4 +8,4 @@ const VerifyFileIntegrity = () => {
   )
 }
 
-export default VerifyFileIntegrity
+export default VerifyFileIntegrityView

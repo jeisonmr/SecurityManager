@@ -2,7 +2,7 @@
 
 import Title from '@core/component/Title'
 
-const SelectFiles = () => {
+const SelectFilesView = () => {
   return (
     <section>
       <Title title="Cifrador y descifrador de archivos" subtitle="Seleccionar archivo" />
@@ -10,4 +10,4 @@ const SelectFiles = () => {
   )
 }
 
-export default SelectFiles
+export default SelectFilesView

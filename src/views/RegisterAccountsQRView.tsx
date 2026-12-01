@@ -1,6 +1,6 @@
 import Title from '@core/component/Title'
 
-const RegisterAccountsQR = () => {
+const RegisterAccountsQRView = () => {
   return (
     <section>
       <Title title="Aplicación de autenticación 2FA" subtitle="Registrar cuentas mediante códigos QR" />
@@ -8,4 +8,4 @@ const RegisterAccountsQR = () => {
   )
 }
 
-export default RegisterAccountsQR
+export default RegisterAccountsQRView

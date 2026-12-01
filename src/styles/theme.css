@@ -7,8 +7,12 @@
   /* Colors */
   --color-theme-black: #000000;
   --color-theme-white: #FFFFFF;
+  --color-theme-green: #5FDB81;
+  --color-theme-green-light: #B3EE55;
+  --color-theme-blue: #00C3DB;
+  --color-theme-red: #F44649;
 
-  --color-white: #EEF3F6;
+  /* Whites */
   --color-white-50: #EEF3F6FF;
 
   /* Greens - higher number = darker */
@@ -58,11 +62,11 @@
   --text-txt-title4: clamp(1rem, 1.1vw, 1.2rem);
   --text-txt-description1: clamp(0.8rem, 0.9vw, 1rem);
   
-  --line-height-title1: clamp(3.4rem, 3.5vw, 3.6rem);
-  --line-height-title2: clamp(1.6rem, 1.7vw, 1.8rem);
-  --line-height-title3: clamp(1.2rem, 1.3vw, 1.4rem);
-  --line-height-title4: clamp(1rem, 1.1vw, 1.2rem);
-  --line-height-description1: clamp(0.8rem, 0.9vw, 1rem);
+  --line-height-title1: clamp(3.6rem, 3.7vw, 3.8rem);
+  --line-height-title2: clamp(1.8rem, 1.9vw, 2rem);
+  --line-height-title3: clamp(1.4rem, 1.5vw, 1.6rem);
+  --line-height-title4: clamp(1.2rem, 1.3vw, 1.4rem);
+  --line-height-description1: clamp(1rem, 1.1vw, 1.2rem);
 
   --radius-xs: 0.5rem;
   --radius-sm: 1rem;

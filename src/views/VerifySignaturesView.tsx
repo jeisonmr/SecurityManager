@@ -1,6 +1,6 @@
 import Title from '@core/component/Title'
 
-const VerifySignatures = () => {
+const VerifySignaturesView = () => {
   return (
     <section>
       <Title title="Firmador y verificador digital" subtitle="Verificar la autenticidad de firmas" />
@@ -8,4 +8,4 @@ const VerifySignatures = () => {
   )
 }
 
-export default VerifySignatures
+export default VerifySignaturesView
