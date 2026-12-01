@@ -6,7 +6,7 @@ const useGenerationPassword = () => {
   const [entropy, setEntropy] = useState<number>(20);
   const [strength, setStrength] = useState<string>("weak");
 
-  // setPassword(() => '');
+  
   
   return {
     password,
