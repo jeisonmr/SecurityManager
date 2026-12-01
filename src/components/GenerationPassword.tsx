@@ -3,6 +3,7 @@ import IconCopy from "@assets/icons/copy.png"
 import IconGenerate from "@assets/icons/generate.png"
 import Button from "@components/Button"
 import useGenerationPassword from "@utils/hooks/useGenerationPassword";
+import { copyPassoword } from "../scripts/GeneratorPassword";
 
 const GenerationPassword = () => {
   const { password, setPassword, length, setLength, entropy, setEntropy, strength, setStrength } = useGenerationPassword();
@@ -12,6 +13,7 @@ const GenerationPassword = () => {
         <div className="flex items-center gap-1">
           <code 
             className="focus:outline-none border border-gray-95 rounded-md bg-gray-62 px-2 py-2 w-full h-auto font-primary-300 text-white text-txt-title2"
+            onChange={() => copyPassoword(password)}
           >
             {password}
           </code>
