@@ -1,11 +1,11 @@
 import { useState } from "react";
-
 interface ButtonProps {
   title?: string;
   styles?: string;
-  setFuntion?: () => void;
-  set?: string | number | boolean;
+  setFuntion?: (newValue: boolean) => void;
+  setValue?: boolean;
   themeButton?: string;
+  callback?: () => void;
 }
 
 const useActive = () => {
@@ -13,21 +13,21 @@ const useActive = () => {
   return { active, setActive };
 }
 
-
-
-const Button = ({ title, styles, setFuntion, set, themeButton }: ButtonProps) => {
+const Button = ({ title, styles, setFuntion, setValue, themeButton, callback }: ButtonProps) => {
 
   const { active, setActive } = useActive();
-
+  const currentState = setValue !== undefined ? setValue : active;
   
   return (
     <button 
-    className={`${themeButton} ${active ? 'active' : ''}`}
+    className={`${themeButton} ${styles} ${currentState ? 'active' : ''}`}
     onClick={(e) => {
       e.preventDefault();
-      setActive(!active)
-      console.log(title);
-      }}
+      const newState = !currentState;
+      setActive(newState);
+      setFuntion?.(newState);
+      callback?.();
+    }}
     >
       {title}
     </button>

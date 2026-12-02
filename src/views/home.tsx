@@ -17,7 +17,7 @@ const Home = () => {
           setIsMobileMenuOpen={setIsMobileMenuOpen}
         />
       </div>
-      <main className="w-full relative desktop:px-20 flex flex-col gap-2">
+      <main className="w-full relative desktop:items-center desktop:pt-5 flex flex-col gap-2">
         <div className="flex items-center pr-2">
           <button
             onClick={() => setIsMobileMenuOpen(true)}
