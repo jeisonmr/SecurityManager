@@ -1,4 +1,5 @@
 import { BrowserRouter, Route, Routes } from "react-router";
+import { FileCipherProvider } from "../context/FileCipherContext";
 
 // import Panel from "@views/Panel";
 import GenerationPasswordView from "@views/GenerationPasswordView";
@@ -26,7 +27,8 @@ import DecryptPasswordView from "../views/DecryptPasswordView";
 export const AppRouter = () => {
   return (
     <BrowserRouter>
-      <Routes>
+      <FileCipherProvider>
+        <Routes>
         <Route path="/" element={<Home />}>
           <Route index element={<Panel />} />
           <Route path="gestor-de-contrasenas/generacion-de-contrasenas-seguras" element={<GenerationPasswordView />} />
@@ -50,7 +52,8 @@ export const AppRouter = () => {
           <Route path="/aplicacion-de-autenticacion-2fa/validar-codigos" element={<ValidateCodesView />} />
         </Route>
         <Route path="*" element={<div>404 - Página no encontrada</div>} />
-      </Routes>
+        </Routes>
+      </FileCipherProvider>
     </BrowserRouter>
   );
 };
