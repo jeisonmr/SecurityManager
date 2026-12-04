@@ -2,7 +2,7 @@ import Title from "../core/component/Title"
 import IconDecrypt from "@assets/icons/decrypt.png"
 import IconClean from "@assets/icons/clean.png"
 import useEncryptAndDecryptPassword from "../utils/hooks/useEncryptPassword"
-import { desencriptarTodoEnUno } from "../scripts/Crypto"
+import { decryptAuto } from "@scripts/Crypto"
 import { useState } from "react"
 
 const DecryptPasswordView = () => {
@@ -19,7 +19,7 @@ const DecryptPasswordView = () => {
   return (
     <section>
       <Title title="Gestor de contraseñas" subtitle="Desencriptar contraseñas" />
-      <div className="flex flex-col gap-4 desktop:w-[90%] xl:w-[70%]">
+      <div className="flex flex-col gap-4 w-full desktop:max-w-[90%] xl:max-w-[70%]">
         <form 
           action="" 
           className="py-2 w-full"
@@ -30,16 +30,18 @@ const DecryptPasswordView = () => {
           </div>
 
           <hr className="border-gray-90 w-full mt-1 mb-3" />
-          <label className="block mb-1 font-primary-300 text-txt-title4 uppercase text-gray-80">
-            Original: <span className="normal-case text-white-50 font-secondary-600 text-txt-title3">{ textPlane }</span>
-          </label>
+          <div className="break-all h-3 overflow-y-hidden w-full mb-1">
+            <label className="flex gap-1 mb-1 font-primary-300 text-txt-title4 uppercase text-gray-80">
+              <span className="inline-block min-w-6">Original:</span> <span className="inline-block line-clamp-2 normal-case text-white-50 font-secondary-600 text-txt-title3">{ textPlane }</span>
+            </label>
+          </div>
           <textarea 
             value={inactiveTextArea ? textPlane : textEncrypt}
             onChange={(e) => {
               setTextPlane(e.target.value)
               setCountCaracters(e.target.value.length)
             }}
-            className="w-full min-h-20 px-2 py-1 focus:outline-none resize-none bg-gray-90 rounded-sm font-secondary-300 text-txt-title2 text-white-50 scrollbar-thumb-lime-50" 
+            className="break-all w-full min-h-20 px-2 py-1 focus:outline-none resize-none bg-gray-90 rounded-sm font-secondary-300 text-txt-title2 text-white-50 scrollbar-thumb-lime-50" 
           />
           <div className="max-md:grid flex items-center gap-1 pt-2">
   
@@ -63,10 +65,14 @@ const DecryptPasswordView = () => {
                 type="submit"
                 onClick={async(e) => {
                   e.preventDefault()
-                    if(textPlane.trim().length > 0){
-                      setTextEncrypt(await desencriptarTodoEnUno(textPlane))
+                  if(textPlane.trim().length > 0){
+                    try {
+                      setTextEncrypt(await decryptAuto(textPlane))
+                    } catch {
+                      setTextEncrypt('Error: texto no cifrado o algoritmo no reconocido')
                     }
-                    setInactiveTextArea(false);
+                  }
+                  setInactiveTextArea(false);
                 }}
               >
                 <img src={IconDecrypt} alt="Shield" className="w-1.5 h-1.5" />

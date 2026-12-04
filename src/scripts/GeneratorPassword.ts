@@ -31,7 +31,7 @@ const passGenerator = (longitud:number, may:boolean, min:boolean, num:boolean, c
     }
     
   } catch (error) {
-    console.log(`Debe habilitar al menos una opción para generar una contraseña. Se aconseja que sea con una longitu minma e `);
+    return `Debe habilitar al menos una opción para generar una contraseña. Se aconseja que sea con una longitud minima.`;
   }
 }
 
