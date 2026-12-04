@@ -7,10 +7,10 @@ const useEncryptAndDecryptPassword = () => {
   const [countCaracters, setCountCaracters] = useState(0);
 
   const formatValues = {
-    "aes256": "AES-256",
-    "aes128": "AES-128",
-    "xchacha20256": "XChaCha20-256",
-    "xsalsa20256": "XSalsa20-256",
+    "aes256": "AES 256 bit",
+    "aes128": "AES 128 bit",
+    "xchacha20256": "XChaCha20 256 bit",
+    "xsalsa20256": "XSalsa20 256 bit",
   }
   
   const formatEncryptType = formatValues[encryptType as keyof typeof formatValues];

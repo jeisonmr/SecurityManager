@@ -3,7 +3,7 @@ import IconShield from "@assets/icons/shield.png"
 import IconEncrypt from "@assets/icons/encrypt.png"
 import IconClean from "@assets/icons/clean.png"
 import useEncryptAndDecryptPassword from "../utils/hooks/useEncryptPassword"
-import { encryptPassword } from "@scripts/Crypto.ts"
+import { encryptAuto } from "@scripts/Crypto"
 import { useState } from "react"
 import { copyPassoword } from "../scripts/GeneratorPassword"
 
@@ -40,9 +40,11 @@ const EncryptPasswordView = () => {
           </div>
 
           <hr className="border-gray-90 w-full mt-1 mb-3" />
-          <label className="block mb-1 font-primary-300 text-txt-title4 uppercase text-gray-80">
-            Contraseña a encriptar: <span className="normal-case text-white-50 font-secondary-600 text-txt-title3">{ textPlane }</span>
-          </label>
+          <div className="break-all h-3 overflow-y-hidden w-full mb-1">
+            <label className="flex gap-1 mb-1 font-primary-300 text-txt-title4 uppercase text-gray-80">
+              <span className="inline-block min-w-6">Contraseña a encriptar:</span><span className="normal-case text-white-50 font-secondary-600 text-txt-title3">{ textPlane }</span>
+            </label>
+          </div>
           <div className="relative">
             <textarea
               value={inactiveTextArea ? textEncrypt : textPlane}
@@ -50,7 +52,7 @@ const EncryptPasswordView = () => {
                 setTextPlane(e.target.value)
                 setCountCaracters(e.target.value.length)
               }}
-              className="w-full min-h-20 px-2 py-1 focus:outline-none resize-none bg-gray-90 rounded-sm font-secondary-300 text-txt-title2 text-white-50 scrollbar-thumb-lime-50" 
+              className="break-all w-full min-h-20 px-2 py-1 focus:outline-none resize-none bg-gray-90 rounded-sm font-secondary-300 text-txt-title2 text-white-50 scrollbar-thumb-lime-50" 
               disabled={inactiveTextArea}
             />
             <button 
@@ -78,10 +80,10 @@ const EncryptPasswordView = () => {
                 setEncryptType(e.target.value)
               }}
             >
-              <option value="aes256">AES-256</option>
-              <option value="aes128">AES-128</option>
-              <option value="xchacha20256">XChaCha20-256</option>
-              <option value="xsalsa20256">XSalsa20-256</option>
+              <option value="aes256">AES256</option>
+              <option value="aes128">AES128</option>
+              <option value="xchacha20256">XChaCha20</option>
+              <option value="xsalsa20256">XSalsa20</option>
             </select>
             <div className="flex gap-1 flex-1 max-md:justify-start justify-end font-primary-600 text-txt-title3">
               <button 
@@ -104,14 +106,7 @@ const EncryptPasswordView = () => {
                 onClick={async (e) => {
                   e.preventDefault();
                   if(textPlane.trim().length > 0){
-                    
-                    if(encryptType === 'aes256' || encryptType === 'aes128'){
-                      setTextEncrypt( await encryptPassword(textPlane, encryptType));
-                    }else if(encryptType === 'xchacha20256' || encryptType === 'xsalsa20256'){
-                      console.log(encryptType);
-                    }else{
-                      return
-                    }
+                    setTextEncrypt(await encryptAuto(textPlane, encryptType));
                     setInactiveTextArea(true)
                   }
                 }}
