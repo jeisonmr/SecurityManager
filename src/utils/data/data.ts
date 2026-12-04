@@ -21,13 +21,13 @@ export const menuItems = [
         hrefSubmenu: '/gestor-de-contrasenas/generacion-de-contrasenas-seguras',
       },
       {
-        labelSubmenu: 'Cifrado de contraseñas seguras',
-        hrefSubmenu: '/gestor-de-contrasenas/cifrado-de-contrasenas-seguras',
+        labelSubmenu: 'Encriptar contraseñas',
+        hrefSubmenu: '/gestor-de-contrasenas/encriptar-contrasenas',
       },
-      // {
-      //   labelSubmenu: 'Desbloqueo mediante contraseña maestra',
-      //   hrefSubmenu: '/gestor-de-contrasenas/desbloqueo-mediante-contrasena-maestra',
-      // },
+      {
+        labelSubmenu: 'Desencriptar contraseñas',
+        hrefSubmenu: '/gestor-de-contrasenas/desencriptar-contrasenas',
+      },
       // {
       //   labelSubmenu: 'Almacenamiento local cifrado',
       //   hrefSubmenu: '/gestor-de-contrasenas/almacenamiento-local-cifrado',

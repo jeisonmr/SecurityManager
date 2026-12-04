@@ -5,12 +5,12 @@ import type { colorBarProps } from "@scripts/GeneratorPassword";
 const useGenerationPassword = () => {
   const [password, setPassword] = useState<string>("");
   const [length, setLength] = useState<number>(20);
+  const [strength, setStrength] = useState<string>("weak");
   const [entropy, setEntropy] = useState<colorBarProps>({
     text: "Débil",
     colorBar: "accent-theme-red",
     entropyValue: 1
   });
-  const [strength, setStrength] = useState<string>("weak");
 
   const calculateEntropy = (characterCount: number) => {
     const result = getEntropy(length, characterCount);
