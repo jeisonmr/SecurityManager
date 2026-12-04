@@ -20,6 +20,8 @@ import RegisterAccountsQRView from "@views/RegisterAccountsQRView";
 import ValidateCodesView from "@views/ValidateCodesView";
 import Panel from "@views/Panel";
 import Home from "@views/home";
+import EncryptFilePasswordView from "../views/EncryptFilePasswordView";
+import DecryptPasswordView from "../views/DecryptPasswordView";
 
 export const AppRouter = () => {
   return (
@@ -28,11 +30,11 @@ export const AppRouter = () => {
         <Route path="/" element={<Home />}>
           <Route index element={<Panel />} />
           <Route path="gestor-de-contrasenas/generacion-de-contrasenas-seguras" element={<GenerationPasswordView />} />
-          <Route path="gestor-de-contrasenas/cifrado-de-contrasenas-seguras" element={<EncryptionStoredPasswordView/>} />
-          {/* <Route path="/gestor-de-contrasenas/desbloqueo-mediante-contrasena-maestra" element={<div>gestor-de-contraseñas</div>} /> */}
-          {/* <Route path="/gestor-de-contrasenas/almacenamiento-local-cifrado" element={<div>gestor-de-contraseñas</div>} /> */}
+          {/* <Route path="gestor-de-contrasenas/cifrado-de-contrasenas-seguras" element={<EncryptionStoredPasswordView/>} /> */}
+          <Route path="/gestor-de-contrasenas/encriptar-contrasenas" element={<EncryptPasswordView />} />
+          <Route path="/gestor-de-contrasenas/desencriptar-contrasenas" element={<DecryptPasswordView />} />
           <Route path="cifrador-y-descifrador-de-archivos/seleccionar-archivo" element={<SelectFilesView />} />
-          <Route path="cifrador-y-descifrador-de-archivos/cifrar-archivo" element={<EncryptPasswordView />} />
+          <Route path="cifrador-y-descifrador-de-archivos/cifrar-archivo" element={<EncryptFilePasswordView />} />
           <Route path="cifrador-y-descifrador-de-archivos/descargar-archivo-cifrado" element={<DownloadEncryptedFileView />} />
           <Route path="cifrador-y-descifrador-de-archivos/recuperar-archivo" element={<RecoverFileView />} />
           <Route path="generador-y-verificador-de-hashes/generar-hashes" element={<GenerateHashesView />} />

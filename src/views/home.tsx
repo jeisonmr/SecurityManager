@@ -17,7 +17,7 @@ const Home = () => {
           setIsMobileMenuOpen={setIsMobileMenuOpen}
         />
       </div>
-      <main className="w-full relative desktop:items-center desktop:pt-5 flex flex-col gap-2">
+      <main className="w-full relative desktop:items-start desktop:pl-2 desktop:pt-5 flex flex-col gap-2">
         <div className="flex items-center pr-2">
           <button
             onClick={() => setIsMobileMenuOpen(true)}
@@ -40,7 +40,7 @@ const Home = () => {
           </button>
           <h3 className="desktop:hidden text-txt-title2 font-primary-900 text-white-50">Security Manager</h3>
         </div>
-        <div className="p-2">
+        <div className="p-2 w-full">
           <Outlet />
         </div>
       </main>
