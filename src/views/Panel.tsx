@@ -1,5 +1,5 @@
 import CardApp, { type CardAppProps } from '@components/CardApp';
-import { cardApps } from '../utils/data/data';
+import { cardApps } from '@utils/data/data';
 
  const Panel = () => {
   return (

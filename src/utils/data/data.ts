@@ -1,8 +1,8 @@
 import IconCardPassword from '@assets/icons/password.png'
 import IconCardFiles from '@assets/icons/files.png'
-import IconCardHashes from '@assets/icons/hashes.png'
-import IconCardSignature from '@assets/icons/signature.png'
-import IconCardTwoFA from '@assets/icons/two-fa.png'
+// import IconCardHashes from '@assets/icons/hashes.png'
+// import IconCardSignature from '@assets/icons/signature.png'
+// import IconCardTwoFA from '@assets/icons/two-fa.png'
 
 export const IconPassword: string = `<svg width="19" height="19" viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 11.875C9.5 13.6239 8.08224 15.0417 6.33333 15.0417C4.58443 15.0417 3.16667 13.6239 3.16667 11.875C3.16667 10.1261 4.58443 8.70833 6.33333 8.70833C8.08224 8.70833 9.5 10.1261 9.5 11.875Z" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M8.70833 9.5L15.8333 2.375M12.6667 5.54167L15.0417 7.91667M14.25 3.95833L16.625 6.33333" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg>`;
 export const IconFiles: string = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><rect x="8" y="13" width="8" height="6" rx="1" /><path d="M12 13v-2a2 2 0 0 1 2-2h0a2 2 0 0 1 2 2v2" /></svg>`;
@@ -145,37 +145,37 @@ export const cardApps = [
     ],
     href: '/cifrador-y-descifrador-de-archivos/seleccionar-archivo',
   },
-  {
-    title: 'Generador y verificador de hashes',
-    description: 'Verifica la integridad de tus archivos con SHA-256 y SHA-512.',
-    icon: IconCardHashes,
-    listItems: [
-      'Genera hashes SHA-256 y SHA-512.',
-      'Compara hashes para verificar integridad.',
-      'Detecta modificaciones en archivos.',
-    ],
-    href: '/generador-y-verificador-de-hashes/generar-hashes',
-  },
-  {
-    title: 'Firmador y verificador digital',
-    description: 'Asegura la autenticidad de tus mensajes con firmas digitales.',
-    icon: IconCardSignature,
-    listItems: [
-      'Firma mensajes digitalmente con RSA.',
-      'Verifica la autenticidad de firmas.',
-      'Protege contra alteraciones del contenido.',
-    ],
-    href: '/firmador-y-verificador-digital/firmar-mensajes',
-  },
-  {
-    title: 'Aplicación de autenticación 2FA',
-    description: 'Genera códigos TOTP para autenticación de dos factores.',
-    icon: IconCardTwoFA,
-    listItems: [
-      'Genera códigos TOTP basados en HMAC-SHA1.',
-      'Registra cuentas mediante códigos QR.',
-      'Valida códigos de autenticación en tiempo real.',
-    ],
-    href: '/aplicacion-de-autenticacion-2fa/generar-codigos-totp',
-  },
+  // {
+  //   title: 'Generador y verificador de hashes',
+  //   description: 'Verifica la integridad de tus archivos con SHA-256 y SHA-512.',
+  //   icon: IconCardHashes,
+  //   listItems: [
+  //     'Genera hashes SHA-256 y SHA-512.',
+  //     'Compara hashes para verificar integridad.',
+  //     'Detecta modificaciones en archivos.',
+  //   ],
+  //   href: '/generador-y-verificador-de-hashes/generar-hashes',
+  // },
+  // {
+  //   title: 'Firmador y verificador digital',
+  //   description: 'Asegura la autenticidad de tus mensajes con firmas digitales.',
+  //   icon: IconCardSignature,
+  //   listItems: [
+  //     'Firma mensajes digitalmente con RSA.',
+  //     'Verifica la autenticidad de firmas.',
+  //     'Protege contra alteraciones del contenido.',
+  //   ],
+  //   href: '/firmador-y-verificador-digital/firmar-mensajes',
+  // },
+  // {
+  //   title: 'Aplicación de autenticación 2FA',
+  //   description: 'Genera códigos TOTP para autenticación de dos factores.',
+  //   icon: IconCardTwoFA,
+  //   listItems: [
+  //     'Genera códigos TOTP basados en HMAC-SHA1.',
+  //     'Registra cuentas mediante códigos QR.',
+  //     'Valida códigos de autenticación en tiempo real.',
+  //   ],
+  //   href: '/aplicacion-de-autenticacion-2fa/generar-codigos-totp',
+  // },
 ];

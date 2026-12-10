@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0f14"/>
+      <stop offset="1" stop-color="#101826"/>
+    </linearGradient>
+    <linearGradient id="shieldGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a3e635"/>
+      <stop offset="1" stop-color="#22c55e"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#151f2e"/>
+      <stop offset="1" stop-color="#0d1420"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="18" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Fondo -->
+  <rect width="1200" height="560" fill="url(#bg)"/>
+  <circle cx="1050" cy="80" r="220" fill="#22c55e" opacity="0.06"/>
+  <circle cx="150" cy="520" r="200" fill="#a3e635" opacity="0.05"/>
+  <g stroke="#1e293b" stroke-width="1">
+    <path d="M0 140 H1200 M0 420 H1200" opacity="0.5"/>
+  </g>
+
+  <!-- Logo: escudo -->
+  <g transform="translate(70,110)">
+    <path d="M70 8 L132 34 V88 C132 126 106 152 70 168 C34 152 8 126 8 88 V34 Z"
+          fill="url(#shieldGrad)" filter="url(#glow)"/>
+    <path d="M70 22 L120 42 V86 C120 116 100 138 70 152 C40 138 20 116 20 86 V42 Z"
+          fill="#0b0f14" opacity="0.85"/>
+    <!-- llave dentro del escudo -->
+    <g transform="translate(70,78)" stroke="#a3e635" stroke-width="7" stroke-linecap="round" fill="none">
+      <circle cx="-14" cy="0" r="10"/>
+      <path d="M-4 0 H26 M18 -8 V8 M26 -8 V8"/>
+    </g>
+  </g>
+
+  <!-- Título -->
+  <text x="240" y="185" font-size="52" font-weight="800" fill="#f8fafc" letter-spacing="1">Security Manager</text>
+  <text x="244" y="222" font-size="20" fill="#94a3b8">Suite de seguridad 100% local para el navegador</text>
+
+  <!-- Badge versión -->
+  <g transform="translate(244,246)">
+    <rect width="150" height="34" rx="17" fill="#14532d"/>
+    <text x="75" y="22" font-size="15" font-weight="700" fill="#a3e635" text-anchor="middle">v1.0.0 · Web App</text>
+  </g>
+  <g transform="translate(410,246)">
+    <rect width="220" height="34" rx="17" fill="#1e293b"/>
+    <text x="110" y="22" font-size="15" font-weight="600" fill="#67e8f9" text-anchor="middle">Sin servidores · Privacidad total</text>
+  </g>
+
+  <!-- Card 1: Gestor de contraseñas -->
+  <g transform="translate(70,330)">
+    <rect width="510" height="180" rx="14" fill="url(#cardGrad)" stroke="#1e293b"/>
+    <rect x="0" y="0" width="6" height="180" rx="3" fill="#a3e635"/>
+    <text x="28" y="42" font-size="22" font-weight="700" fill="#f1f5f9">Gestor de contraseñas</text>
+    <text x="28" y="68" font-size="15" fill="#94a3b8">Generación, cifrado y descifrado de credenciales</text>
+    <g font-size="14" fill="#cbd5e1">
+      <text x="28" y="100">&#9679;  Generador con medidor de entropía</text>
+      <text x="28" y="126">&#9679;  Cifrado AES-128 / AES-256-GCM</text>
+      <text x="28" y="152">&#9679;  XChaCha20-Poly1305 y XSalsa20-Poly1305</text>
+    </g>
+  </g>
+
+  <!-- Card 2: Cifrador de archivos -->
+  <g transform="translate(620,330)">
+    <rect width="510" height="180" rx="14" fill="url(#cardGrad)" stroke="#1e293b"/>
+    <rect x="0" y="0" width="6" height="180" rx="3" fill="#22d3ee"/>
+    <text x="28" y="42" font-size="22" font-weight="700" fill="#f1f5f9">Cifrador y descifrador de archivos</text>
+    <text x="28" y="68" font-size="15" fill="#94a3b8">Protege documentos con criptografía de grado militar</text>
+    <g font-size="14" fill="#cbd5e1">
+      <text x="28" y="100">&#9679;  Derivación de clave Argon2id</text>
+      <text x="28" y="126">&#9679;  Cifrado en flujo XChaCha20-Poly1305</text>
+      <text x="28" y="152">&#9679;  Descarga directa del archivo recuperado</text>
+    </g>
+  </g>
+
+  <!-- Stack strip -->
+  <g transform="translate(70,528)">
+    <text x="0" y="0" font-size="14" font-weight="600" fill="#64748b" letter-spacing="2">STACK</text>
+  </g>
+  <g font-size="14" font-weight="600">
+    <g transform="translate(140,516)"><rect width="90" height="30" rx="15" fill="#1e293b"/><text x="45" y="20" fill="#e2e8f0" text-anchor="middle">React 19</text></g>
+    <g transform="translate(242,516)"><rect width="105" height="30" rx="15" fill="#1e293b"/><text x="52" y="20" fill="#e2e8f0" text-anchor="middle">TypeScript</text></g>
+    <g transform="translate(359,516)"><rect width="80" height="30" rx="15" fill="#1e293b"/><text x="40" y="20" fill="#e2e8f0" text-anchor="middle">Vite</text></g>
+    <g transform="translate(451,516)"><rect width="130" height="30" rx="15" fill="#1e293b"/><text x="65" y="20" fill="#e2e8f0" text-anchor="middle">Tailwind CSS 4</text></g>
+    <g transform="translate(593,516)"><rect width="140" height="30" rx="15" fill="#1e293b"/><text x="70" y="20" fill="#e2e8f0" text-anchor="middle">libsodium.js</text></g>
+    <g transform="translate(745,516)"><rect width="150" height="30" rx="15" fill="#1e293b"/><text x="75" y="20" fill="#e2e8f0" text-anchor="middle">Web Crypto API</text></g>
+    <g transform="translate(907,516)"><rect width="120" height="30" rx="15" fill="#14532d"/><text x="60" y="20" fill="#a3e635" text-anchor="middle">Client-side only</text></g>
+    <g transform="translate(1039,516)"><rect width="95" height="30" rx="15" fill="#1e293b"/><text x="47" y="20" fill="#e2e8f0" text-anchor="middle">SPA</text></g>
+  </g>
+</svg>
