@@ -5,7 +5,7 @@ import { UploadFile } from '@components/UploadFile';
 import { useFileEncrypt } from '@utils/hooks/useFileEncrypt';
 
 const SelectFilesView = () => {
-  const { isDragging, fileInputRef, files, handleDragOver, handleDragLeave, handleDrop, handleFileChange, handleClick } = useFileEncrypt();
+  const { isDragging, fileInputRef, files, removeFile, handleDragOver, handleDragLeave, handleDrop, handleFileChange, handleClick } = useFileEncrypt();
 
   return (
     <section className="flex flex-col gap-3">
@@ -55,7 +55,7 @@ const SelectFilesView = () => {
 
             <Link
               to="/cifrador-y-descifrador-de-archivos/cifrar-archivo"
-              className="w-fit inline-flex items-center gap-0.5 bg-theme-green-light text-black-60 font-primary-600 text-txt-title3 px-2.5 py-1 rounded-md hover:brightness-105 transition-all cursor-pointer"
+              className="w-fit inline-flex items-center gap-0.5 bg-theme-green-light text-black-60 font-primary-600 text-txt-title3 px-2.5 py-1  rounded-md hover:brightness-105 transition-all cursor-pointer"
             >
               Continuar a cifrar →
             </Link>

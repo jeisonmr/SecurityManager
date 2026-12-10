@@ -55,71 +55,71 @@ export const menuItems = [
       },
     ],
   },
-  {
-    labelMenu: 'Generador y verificador de hashes',
-    hrefMenu: '/generador-y-verificador-de-hashes',
-    iconMenu: IconHashes,
-    subMenuItems: [
-      {
-        labelSubmenu: 'Generar SHA-256 y SHA-512',
-        hrefSubmenu: '/generador-y-verificador-de-hashes/generar-hashes',
-      },
-      {
-        labelSubmenu: 'Comparar hashes',
-        hrefSubmenu: '/generador-y-verificador-de-hashes/comparar-hashes',
-      },
-      {
-        labelSubmenu: 'Verificar integridad de archivos',
-        hrefSubmenu: '/generador-y-verificador-de-hashes/verificar-integridad-de-archivos',
-      },
-      {
-        labelSubmenu: 'Detectar modificaciones en documentos',
-        hrefSubmenu: '/generador-y-verificador-de-hashes/detectar-modificaciones-en-documentos',
-      },
-    ],
-  },
-  {
-    labelMenu: 'Firmador y verificador digital',
-    hrefMenu: '/firmador-y-verificador-digital',
-    iconMenu: IconSignature,
-    subMenuItems: [
-      {
-        labelSubmenu: 'Firmar mensajes digitalmente',
-        hrefSubmenu: '/firmador-y-verificador-digital/firmar-mensajes',
-      },
-      {
-        labelSubmenu: 'Generar pares de claves',
-        hrefSubmenu: '/firmador-y-verificador-digital/generar-pares-de-claves',
-      },
-      {
-        labelSubmenu: 'Verificar la autenticidad de firmas',
-        hrefSubmenu: '/firmador-y-verificador-digital/verificar-firmas',
-      },
-      {
-        labelSubmenu: 'Comprobar que el contenido no sea alterado',
-        hrefSubmenu: '/firmador-y-verificador-digital/comprobar-contenido',
-      },
-    ],
-  },
-  {
-    labelMenu: 'Aplicación de autenticación 2FA',
-    hrefMenu: '/aplicacion-de-autenticacion-2fa',
-    iconMenu: IconTwoFA,
-    subMenuItems: [
-      {
-        labelSubmenu: 'Generar códigos temporales TOTP',
-        hrefSubmenu: '/aplicacion-de-autenticacion-2fa/generar-codigos-totp',
-      },
-      {
-        labelSubmenu: 'Registrar cuentas mediante códigos QR',
-        hrefSubmenu: '/aplicacion-de-autenticacion-2fa/registrar-cuentas-via-qr',
-      },
-      {
-        labelSubmenu: 'Validar códigos de autenticación',
-        hrefSubmenu: '/aplicacion-de-autenticacion-2fa/validar-codigos',
-      },
-    ],
-  },
+  // {
+  //   labelMenu: 'Generador y verificador de hashes',
+  //   hrefMenu: '/generador-y-verificador-de-hashes',
+  //   iconMenu: IconHashes,
+  //   subMenuItems: [
+  //     {
+  //       labelSubmenu: 'Generar SHA-256 y SHA-512',
+  //       hrefSubmenu: '/generador-y-verificador-de-hashes/generar-hashes',
+  //     },
+  //     {
+  //       labelSubmenu: 'Comparar hashes',
+  //       hrefSubmenu: '/generador-y-verificador-de-hashes/comparar-hashes',
+  //     },
+  //     {
+  //       labelSubmenu: 'Verificar integridad de archivos',
+  //       hrefSubmenu: '/generador-y-verificador-de-hashes/verificar-integridad-de-archivos',
+  //     },
+  //     {
+  //       labelSubmenu: 'Detectar modificaciones en documentos',
+  //       hrefSubmenu: '/generador-y-verificador-de-hashes/detectar-modificaciones-en-documentos',
+  //     },
+  //   ],
+  // },
+  // {
+  //   labelMenu: 'Firmador y verificador digital',
+  //   hrefMenu: '/firmador-y-verificador-digital',
+  //   iconMenu: IconSignature,
+  //   subMenuItems: [
+  //     {
+  //       labelSubmenu: 'Firmar mensajes digitalmente',
+  //       hrefSubmenu: '/firmador-y-verificador-digital/firmar-mensajes',
+  //     },
+  //     {
+  //       labelSubmenu: 'Generar pares de claves',
+  //       hrefSubmenu: '/firmador-y-verificador-digital/generar-pares-de-claves',
+  //     },
+  //     {
+  //       labelSubmenu: 'Verificar la autenticidad de firmas',
+  //       hrefSubmenu: '/firmador-y-verificador-digital/verificar-firmas',
+  //     },
+  //     {
+  //       labelSubmenu: 'Comprobar que el contenido no sea alterado',
+  //       hrefSubmenu: '/firmador-y-verificador-digital/comprobar-contenido',
+  //     },
+  //   ],
+  // },
+  // {
+  //   labelMenu: 'Aplicación de autenticación 2FA',
+  //   hrefMenu: '/aplicacion-de-autenticacion-2fa',
+  //   iconMenu: IconTwoFA,
+  //   subMenuItems: [
+  //     {
+  //       labelSubmenu: 'Generar códigos temporales TOTP',
+  //       hrefSubmenu: '/aplicacion-de-autenticacion-2fa/generar-codigos-totp',
+  //     },
+  //     {
+  //       labelSubmenu: 'Registrar cuentas mediante códigos QR',
+  //       hrefSubmenu: '/aplicacion-de-autenticacion-2fa/registrar-cuentas-via-qr',
+  //     },
+  //     {
+  //       labelSubmenu: 'Validar códigos de autenticación',
+  //       hrefSubmenu: '/aplicacion-de-autenticacion-2fa/validar-codigos',
+  //     },
+  //   ],
+  // },
 ];
 
 export const cardApps = [

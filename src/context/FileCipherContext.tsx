@@ -1,11 +1,10 @@
 import { useState, type ReactNode } from "react";
-import { FileCipherContext, type EncryptedFileItem } from "../utils/hooks/useFileCipher";
+import { FileCipherContext, type EncryptedFileItem } from "../utils/hooks/useFileAdd";
 
 const isSameFile = (a: File, b: File) =>
   a.name === b.name && a.size === b.size && a.lastModified === b.lastModified;
 
-const appendUniqueFiles = (prev: File[], newFiles: FileList | File[]) => {
-  const incoming = Array.from(newFiles);
+const appendUniqueFiles = (prev: File[], incoming: File[]) => {
   if (incoming.length === 0) return prev;
 
   const uniqueIncoming = incoming.filter(
@@ -20,7 +19,8 @@ export const FileCipherProvider = ({ children }: { children: ReactNode }) => {
   const [recoverFiles, setRecoverFiles] = useState<File[]>([]);
 
   const addFiles = (newFiles: FileList | File[]) => {
-    setFiles((prev) => appendUniqueFiles(prev, newFiles));
+    const incoming = Array.from(newFiles);
+    setFiles((prev) => appendUniqueFiles(prev, incoming));
   };
 
   const removeFile = (index: number) => {
@@ -40,7 +40,8 @@ export const FileCipherProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const addRecoverFiles = (newFiles: FileList | File[]) => {
-    setRecoverFiles((prev) => appendUniqueFiles(prev, newFiles));
+    const incoming = Array.from(newFiles);
+    setRecoverFiles((prev) => appendUniqueFiles(prev, incoming));
   };
 
   const removeRecoverFile = (index: number) => {
