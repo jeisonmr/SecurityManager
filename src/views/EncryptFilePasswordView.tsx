@@ -1,17 +1,18 @@
 import { useState } from "react"
-import { Link } from "react-router"
+import { Link, useNavigate } from "react-router"
 import Title from "../core/component/Title"
-import { useFileCipher } from "../utils/hooks/useFileCipher"
+import { useFileEncrypt } from "../utils/hooks/useFileEncrypt"
 
 const EncryptFilePasswordView = () => {
-  const { files } = useFileCipher()
+  const navigate = useNavigate()
+  const { files, encryptFiles, isEncrypting, encryptError } = useFileEncrypt()
   const [password, setPassword] = useState("")
   const [confirmPassword, setConfirmPassword] = useState("")
-  const [showPassword, setShowPassword] = useState(false)
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false)
+  const [showPassword] = useState(false)
+  const [showConfirmPassword] = useState(false)
   const [error, setError] = useState("")
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
 
     if (files.length === 0) {
@@ -29,7 +30,15 @@ const EncryptFilePasswordView = () => {
       return
     }
 
-    setError("")
+    const ok = await encryptFiles(password)
+    if (ok) {
+      setPassword("")
+      setConfirmPassword("")
+      setError("")
+      navigate("/cifrador-y-descifrador-de-archivos/descargar-archivo-cifrado")
+    } else {
+      setError(encryptError || "No se pudieron cifrar los archivos.")
+    }
   }
 
   return (
@@ -103,12 +112,13 @@ const EncryptFilePasswordView = () => {
 
           <button
             type="submit"
-            className={`w-fit mt-0.5 px-2.5 py-1 rounded-md font-primary-600 text-txt-title3 text-black-60 transition-colors cursor-pointer ${files.length > 0
+            disabled={isEncrypting}
+            className={`w-fit mt-0.5 px-2.5 py-1 rounded-md font-primary-600 text-txt-title3 text-black-60 transition-colors ${files.length > 0
               ? "bg-theme-green-light hover:brightness-105"
               : "bg-[#789d3e] hover:bg-theme-green-light"
-              }`}
+              } ${isEncrypting ? "opacity-60 cursor-wait" : "cursor-pointer"}`}
           >
-            Cifrar archivos
+            {isEncrypting ? "Cifrando..." : "Cifrar archivos"}
           </button>
         </form>
       </div>

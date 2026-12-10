@@ -1,59 +1,29 @@
 import IconUpload from '@assets/icons/upload.png'
 import Title from '@core/component/Title'
-import { useRef, useState } from 'react'
-import { useFileCipher } from '../utils/hooks/useFileCipher'
+import { useState } from 'react'
+import { useFileDecrypt } from '../utils/hooks/useFileDecrypt'
 import { UploadFile } from '../components/UploadFile'
 
-const formatFileSize = (bytes: number): string => {
-  if (bytes < 1024) return `${bytes} B`
-  const kb = bytes / 1024
-  if (kb < 1024) return `${kb.toFixed(1)} KB`
-  const mb = kb / 1024
-  return `${mb.toFixed(1)} MB`
-}
-
-
-
 const RecoverFileView = () => {
-  const [isDragging, setIsDragging] = useState(false)
   const [recoveryKey, setRecoveryKey] = useState('')
-  const [showKey, setShowKey] = useState(false)
+  const [showKey] = useState(false)
   const [error, setError] = useState('')
-  const fileInputRef = useRef<HTMLInputElement>(null)
-  const { recoverFiles, addRecoverFiles, removeRecoverFile } = useFileCipher()
 
-  const handleDragOver = (e: React.DragEvent) => {
-    e.preventDefault()
-    setIsDragging(true)
-  }
+  const {
+    recoverFiles,
+    removeRecoverFile,
+    isDecrypting,
+    decryptFiles,
+    isDragging,
+    fileInputRef,
+    handleDragOver,
+    handleDragLeave,
+    handleDrop,
+    handleFileChange,
+    handleClick,
+  } = useFileDecrypt()
 
-  const handleDragLeave = (e: React.DragEvent) => {
-    e.preventDefault()
-    setIsDragging(false)
-  }
-
-  const handleDrop = (e: React.DragEvent) => {
-    e.preventDefault()
-    setIsDragging(false)
-    if (e.dataTransfer.files.length > 0) {
-      addRecoverFiles(e.dataTransfer.files)
-      if (error) setError('')
-    }
-  }
-
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files.length > 0) {
-      addRecoverFiles(e.target.files)
-      e.target.value = ''
-      if (error) setError('')
-    }
-  }
-
-  const handleClick = () => {
-    fileInputRef.current?.click()
-  }
-
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
 
     if (recoverFiles.length === 0) {
@@ -66,7 +36,13 @@ const RecoverFileView = () => {
       return
     }
 
-    setError('')
+    const ok = await decryptFiles(recoveryKey)
+    if (ok) {
+      setRecoveryKey('')
+      setError('')
+    } else {
+      setError('No se pudieron recuperar los archivos. Verifica la clave.')
+    }
   }
 
   return (
@@ -137,10 +113,10 @@ const RecoverFileView = () => {
               onChange={(e) => {
                 setRecoveryKey(e.target.value)
                 if (error) setError('')
-                }}
-                autoComplete="current-password"
-                className="w-full bg-gray-90 rounded-md px-2 h-5 border border-transparent focus-within:border-gray-70 transition-colors text-white-50 font-secondary-300 text-txt-title4 focus:outline-none"
-              />
+              }}
+              autoComplete="current-password"
+              className="w-full bg-gray-90 rounded-md px-2 h-5 border border-transparent focus-within:border-gray-70 transition-colors text-white-50 font-secondary-300 text-txt-title4 focus:outline-none"
+            />
           </div>
 
           {error && (
@@ -151,13 +127,14 @@ const RecoverFileView = () => {
 
           <button
             type="submit"
-            className={`w-fit mt-0.5 px-2.5 py-1 rounded-sm font-primary-600 text-txt-title3 text-black-60 transition-colors cursor-pointer ${
+            disabled={isDecrypting}
+            className={`w-fit mt-0.5 px-2.5 py-1 rounded-sm font-primary-600 text-txt-title3 text-black-60 transition-colors ${
               recoverFiles.length > 0 && recoveryKey.length > 0
                 ? 'bg-theme-green-light hover:brightness-105'
                 : 'bg-[#789d3e] hover:bg-theme-green-light'
-            }`}
+            } ${isDecrypting ? 'opacity-60 cursor-wait' : 'cursor-pointer'}`}
           >
-            Recuperar archivos
+            {isDecrypting ? 'Descifrando...' : 'Recuperar archivos'}
           </button>
         </form>
       </div>

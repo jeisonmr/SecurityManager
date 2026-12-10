@@ -1,50 +1,45 @@
-import { useState, useRef } from "react"
-import { useFileCipher } from "./useFileCipher"
+import { useState } from "react"
+import { useFileCipher, useFileInput } from "./useFileAdd"
+import { encryptFileWithPassword } from "../../scripts/FileCrypto"
+import type { EncryptedFileItem } from "./useFileAdd"
 
 export const useFileEncrypt = () => {
-  const [isDragging, setIsDragging] = useState(false)
-  const fileInputRef = useRef<HTMLInputElement>(null)
-  const { files, addFiles, removeFile } = useFileCipher()
+  const { files, addFiles, removeFile, clearFiles, setEncryptedFiles } = useFileCipher()
+  const input = useFileInput(addFiles)
 
-  const handleDragOver = (e: React.DragEvent) => {
-    e.preventDefault()
-    setIsDragging(true)
-  }
+  const [isEncrypting, setIsEncrypting] = useState(false)
+  const [encryptError, setEncryptError] = useState("")
 
-  const handleDragLeave = (e: React.DragEvent) => {
-    e.preventDefault()
-    setIsDragging(false)
-  }
+  const encryptFiles = async (password: string): Promise<boolean> => {
+    if (files.length === 0 || !password) return false
 
-  const handleDrop = (e: React.DragEvent) => {
-    e.preventDefault()
-    setIsDragging(false)
-    if (e.dataTransfer.files.length > 0) {
-      addFiles(e.dataTransfer.files)
+    setIsEncrypting(true)
+    setEncryptError("")
+
+    try {
+      const items: EncryptedFileItem[] = []
+      for (const file of files) {
+        const blob = await encryptFileWithPassword(file, password)
+        items.push({ name: `${file.name}.enc`, size: blob.size, blob })
+      }
+      setEncryptedFiles((prev) => [...prev, ...items])
+      clearFiles()
+      return true
+    } catch {
+      setEncryptError("No se pudieron cifrar los archivos.")
+      return false
+    } finally {
+      setIsEncrypting(false)
     }
-  }
-
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files.length > 0) {
-      addFiles(e.target.files)
-      e.target.value = ''
-    }
-  }
-
-  const handleClick = () => {
-    fileInputRef.current?.click()
   }
 
   return {
-    isDragging,
-    fileInputRef,
     files,
     addFiles,
     removeFile,
-    handleDragOver,
-    handleDragLeave,
-    handleDrop,
-    handleFileChange,
-    handleClick,
+    isEncrypting,
+    encryptError,
+    encryptFiles,
+    ...input,
   }
 }
