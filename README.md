@@ -56,7 +56,7 @@ El proyecto fue concebido como una suite modular: las secciones futuras (hashes,
 
 > La aplicación está desplegada como sitio estático en **GitHub Pages**.
 
-🔗 **[https://jeisonmr.github.io/SecurityManager/](https://jeisonmr.github.io/SecurityManager/)**
+🔗 **[https://securitymanagers.netlify.app/](https://securitymanagers.netlify.app/)**
 
 *Nota: al ser una app 100% client-side, funciona directamente desde el navegador sin instalación ni registro.*
 
